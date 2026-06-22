@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>关节活力自测</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4c5c'/%3E%3Cpath d='M18 39c7-1 11-6 13-16 2 10 6 15 15 16-9 2-13 6-15 15-2-9-6-13-13-15Z' fill='%23fffdf8'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-live="polite">
+      <button class="share-button top-share-button" id="topShareButton" type="button" aria-label="分享自测">
+        分享
+      </button>
+
+      <section class="screen screen-start is-active" id="startScreen">
+        <div class="start-topbar">
+          <div class="brand-logo" aria-label="加中尊宝">加中尊宝</div>
+        </div>
+
+        <div class="start-main">
+          <div class="vitality-orb" aria-hidden="true">
+            <span class="orb-number">10</span>
+            <span class="orb-label">题自测</span>
+          </div>
+
+          <div class="start-hero">
+            <h1>关节活力自测</h1>
+            <p class="subtitle">10个日常小问题，看看你现在的关节状态</p>
+          </div>
+
+          <div class="care-modules" aria-label="关节养护说明">
+            <article class="start-note-card">
+              <h2>温馨提示</h2>
+              <p>关节的轻松感，往往藏在每天走路、上下楼、坐久起身这些小细节里。本测试仅用于日常状态了解。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="start-bottom">
+          <div class="quick-facts" aria-label="自测信息">
+            <span>10题</span>
+            <span>约1分钟</span>
+            <span>马上出结果</span>
+          </div>
+
+          <button class="primary-button" id="startButton" type="button">开始自测</button>
+          <p class="footer-hint">仅作日常状态了解</p>
+        </div>
+      </section>
+
+      <section class="screen screen-quiz" id="quizScreen">
+        <button class="back-link" id="backToStartButton" type="button">返回</button>
+
+        <div class="progress-meta">
+          <span id="progressText">第 1 题 / 共 10 题</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-block">
+          <p class="question-label">请按平时情况选择</p>
+          <h2 id="questionTitle"></h2>
+        </div>
+
+        <div class="option-list" id="optionList"></div>
+
+        <div class="quiz-actions">
+          <button class="secondary-button" id="prevButton" type="button">上一题</button>
+          <button class="primary-button" id="nextButton" type="button" disabled>下一题</button>
+        </div>
+      </section>
+
+      <section class="screen screen-result" id="resultScreen">
+        <h1 class="result-title">你的自测结果出来了</h1>
+
+        <article class="score-card">
+          <p>关节活力分</p>
+          <strong id="scoreValue">76分</strong>
+          <span>满分100分，分数越高代表状态越轻松</span>
+        </article>
+
+        <article class="status-card">
+          <p>当前状态</p>
+          <h2 id="ageStatus">你的关节活力接近68岁状态</h2>
+        </article>
+
+        <article class="summary-card">
+          <p id="summaryText"></p>
+        </article>
+
+        <section class="advice-section" aria-labelledby="adviceTitle">
+          <h2 id="adviceTitle">给你的日常提醒</h2>
+          <ol id="adviceList">
+          </ol>
+        </section>
+
+        <article class="reminder-card">
+          <h2 id="reminderTitle">温馨提醒</h2>
+          <div id="reminderBody"></div>
+        </article>
+
+        <button class="share-result-button" id="resultShareButton" type="button">
+          分享给家人朋友
+        </button>
+        <p class="share-feedback" id="shareFeedback" role="status"></p>
+
+        <div class="result-actions">
+          <button class="secondary-button" id="restartButton" type="button">再测一次</button>
+          <button class="primary-button" id="familyButton" type="button">帮家里人测一测</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
